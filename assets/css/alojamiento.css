@@ -1,0 +1,818 @@
+/* ===== SECCIÓN ALOJAMIENTO (VERSIÓN REFINADA - COMPLETA) ===== */
+
+#alojamiento {
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+  padding: 6rem 0; /* consistente con otras secciones */
+}
+
+/* ===== FONDO CON PATRÓN ===== */
+.lodging-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.lodging-bg .lodging-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: 0 0;
+  animation: patternFloat 25s linear infinite;
+}
+@keyframes patternFloat {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* ===== ADORNO FLORAL ===== */
+.lodging-flower {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  z-index: 1;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.lodging-flower svg {
+  width: 120px;
+  height: 120px;
+}
+
+#alojamiento .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== TÍTULO Y SUBTÍTULO (estilos específicos de la sección) ===== */
+#alojamiento .section-title {
+  font-size: 3.4rem;
+  font-weight: 300; /* más ligero que el default (600) */
+  letter-spacing: 0.03em;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  color: #f0ece6;
+}
+#alojamiento .section-title .gold {
+  color: #d4af37;
+  font-weight: 400;
+}
+#alojamiento .section-subtitle {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.5rem auto;
+  font-weight: 300;
+  color: #cbc4bc;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+/* ===== DECORACIÓN (ornamentos) ===== */
+.lodging-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.lodging-ornament.bottom {
+  margin-top: 3.5rem;
+  margin-bottom: 0;
+}
+.lodging-ornament .line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.15), transparent);
+}
+.lodging-ornament .diamond {
+  color: #d4af37;
+  font-size: 0.5rem;
+  opacity: 0.25;
+}
+
+/* ===== GRID DE HOTELES ===== */
+.lodging-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* ===== TARJETA DE HOTEL ===== */
+.lodging-card {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.04);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+.lodging-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lodging-card:hover {
+  transform: translateY(-6px) scale(1.005);
+  border-color: rgba(212, 175, 55, 0.12);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+.lodging-card:hover .card-visual {
+  transform: scale(1.02);
+}
+.lodging-card:hover .card-icon i {
+  color: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05) rotate(-3deg);
+}
+.lodging-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, transparent 40%, rgba(212, 175, 55, 0.04), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.lodging-card.visible::before {
+  opacity: 1;
+}
+
+/* ===== VISUAL DE LA TARJETA ===== */
+.lodging-card .card-visual {
+  position: relative;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lodging-card .card-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  z-index: 1;
+}
+.lodging-card .card-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.lodging-card .card-visual .card-icon {
+  font-size: 3.5rem;
+  color: rgba(255, 255, 255, 0.08);
+  transition: all 0.4s ease;
+  z-index: 2;
+  position: relative;
+}
+.lodging-card .card-visual .card-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.5rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.8rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  color: #d4af37;
+  backdrop-filter: blur(4px);
+}
+.lodging-card .card-badge.resort {
+  background: rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+  border-color: rgba(212, 175, 55, 0.25);
+}
+.lodging-card .card-badge.boutique {
+  background: rgba(142, 68, 173, 0.2);
+  color: #b07cd4;
+  border-color: rgba(142, 68, 173, 0.25);
+}
+.lodging-card .card-badge.apartamento {
+  background: rgba(41, 128, 185, 0.2);
+  color: #6ab0e6;
+  border-color: rgba(41, 128, 185, 0.25);
+}
+.lodging-card .card-availability {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  font-size: 0.5rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.15rem 0.6rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  z-index: 3;
+  backdrop-filter: blur(2px);
+  letter-spacing: 0.02em;
+}
+
+/* ===== CONTENIDO DE LA TARJETA ===== */
+.lodging-card .card-content {
+  padding: 1.8rem 2rem 2rem 2rem;
+  background: #1a1a1a;
+}
+.lodging-card .card-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #f0ece6;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.01em;
+}
+.lodging-card .card-content .card-location {
+  font-size: 0.75rem;
+  color: #b5ada6;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.03em;
+  font-weight: 300;
+}
+.lodging-card .card-content .card-location i {
+  margin-right: 0.3rem;
+  transition: transform 0.3s ease;
+  font-size: 0.85rem;
+}
+.lodging-card:hover .card-content .card-location i {
+  transform: scale(1.1);
+}
+.lodging-card .card-content .card-description {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: #b5ada6;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.lodging-card .card-content .card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.lodging-card .card-content .card-price {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #d4af37;
+}
+.lodging-card .card-content .card-price i {
+  margin-right: 0.3rem;
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+}
+.lodging-card:hover .card-content .card-price i {
+  transform: scale(1.1);
+}
+.lodging-card .card-content .card-rating {
+  font-size: 0.9rem;
+  color: #d4af37;
+  letter-spacing: 0.05em;
+  font-weight: 300;
+}
+
+/* ===== SERVICIOS (tags) ===== */
+.lodging-card .hotel-servicios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.8rem 0;
+}
+.lodging-card .hotel-servicios span {
+  background: rgba(212, 175, 55, 0.06);
+  padding: 0.15rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.6rem;
+  color: #c8c2bc;
+  border: 1px solid rgba(212, 175, 55, 0.04);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.lodging-card:hover .hotel-servicios span {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: rgba(212, 175, 55, 0.1);
+}
+
+/* ===== BOTÓN DETALLES ===== */
+.lodging-card .btn-hotel-detail {
+  width: 100%;
+  justify-content: center;
+  padding: 0.5rem 1.8rem;
+  font-size: 0.6rem;
+  border-color: rgba(212, 175, 55, 0.12);
+  color: #d4af37;
+  background: transparent;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  border-radius: 50px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.lodging-card .btn-hotel-detail:hover {
+  background: rgba(212, 175, 55, 0.06);
+  border-color: rgba(212, 175, 55, 0.25);
+  color: #d4af37;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.03);
+}
+
+/* ===== SERVICIOS ADICIONALES (transfer, concierge) ===== */
+.lodging-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2.5rem 0 3.5rem 0;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.lodging-services.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lodging-services .service-card {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+  padding: 1.8rem 1.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.04);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: center;
+}
+.lodging-services .service-card:hover {
+  border-color: rgba(212, 175, 55, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+.lodging-services .service-card .service-icon-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+.lodging-services .service-card .service-icon-wrapper i {
+  font-size: 2.8rem;
+  color: rgba(212, 175, 55, 0.15);
+  transition: transform 0.35s ease, color 0.35s ease;
+  display: block;
+}
+.lodging-services .service-card:hover .service-icon-wrapper i {
+  color: rgba(212, 175, 55, 0.3);
+  transform: scale(1.05);
+}
+.lodging-services .service-card .service-icon-wrapper .service-glow {
+  position: absolute;
+  inset: -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.04), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.lodging-services .service-card:hover .service-icon-wrapper .service-glow {
+  opacity: 1;
+}
+.lodging-services .service-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #f0ece6;
+  margin-bottom: 0.3rem;
+}
+.lodging-services .service-card p {
+  font-size: 0.85rem;
+  color: #b5ada6;
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+  font-weight: 300;
+}
+.lodging-services .service-card .service-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #b5ada6;
+  margin-bottom: 1rem;
+}
+.lodging-services .service-card .service-contact i {
+  font-size: 0.85rem;
+  margin-bottom: 0;
+}
+.lodging-services .service-card .btn-service {
+  border-color: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+  padding: 0.35rem 1.8rem;
+  font-size: 0.6rem;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  border-radius: 50px;
+  background: transparent;
+}
+.lodging-services .service-card .btn-service:hover {
+  background: rgba(212, 175, 55, 0.06);
+  border-color: rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+}
+.lodging-services .service-card .btn-service.transfer:hover {
+  background: rgba(41, 128, 185, 0.08);
+  border-color: rgba(41, 128, 185, 0.2);
+  color: #6ab0e6;
+}
+.lodging-services .service-card .btn-service.concierge:hover {
+  background: rgba(142, 68, 173, 0.08);
+  border-color: rgba(142, 68, 173, 0.2);
+  color: #b07cd4;
+}
+
+/* ===== MAPA PLACEHOLDER ===== */
+.lodging-map {
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.lodging-map.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lodging-map .map-placeholder {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #14141e, #1e1e2a);
+  border: 1px solid rgba(212, 175, 55, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+.lodging-map .map-placeholder:hover {
+  border-color: rgba(212, 175, 55, 0.08);
+  transform: scale(1.005);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+}
+.lodging-map .map-placeholder .map-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 30px 30px;
+  z-index: 1;
+  pointer-events: none;
+}
+.lodging-map .map-placeholder .map-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  padding: 2rem;
+  text-align: center;
+}
+.lodging-map .map-placeholder .map-overlay i {
+  font-size: 3.5rem;
+  color: rgba(212, 175, 55, 0.06);
+  margin-bottom: 0.6rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.lodging-map .map-placeholder:hover .map-overlay i {
+  color: rgba(212, 175, 55, 0.12);
+  transform: scale(1.05);
+}
+.lodging-map .map-placeholder .map-overlay span {
+  font-size: 1rem;
+  font-weight: 300;
+  color: #f0ece6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.lodging-map .map-placeholder .map-overlay p {
+  font-size: 0.8rem;
+  color: #b5ada6;
+  margin-top: 0.2rem;
+  font-weight: 300;
+}
+.lodging-map .map-placeholder .map-overlay .map-hint {
+  font-size: 0.55rem;
+  color: #5a554f;
+  margin-top: 0.5rem;
+  letter-spacing: 0.05em;
+}
+.lodging-map .map-placeholder .map-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.03), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.lodging-map .map-placeholder:hover .map-glow {
+  opacity: 1;
+}
+
+/* ============================================================
+   MODAL DE HOTEL
+   ============================================================ */
+.hotel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: modalFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hotel-modal.open {
+  display: flex;
+}
+@keyframes modalFadeIn {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.hotel-modal .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: -1;
+}
+.hotel-modal .modal-content {
+  background: #1a1a1a;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  padding: 2.5rem;
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.06);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.hotel-modal .modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #b5ada6;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  padding: 0.5rem;
+}
+.hotel-modal .modal-close:hover {
+  color: #d4af37;
+}
+.hotel-modal .modal-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #f0ece6;
+  margin-bottom: 0.2rem;
+  font-weight: 400;
+}
+.hotel-modal .modal-body .modal-location {
+  color: #b5ada6;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+.hotel-modal .modal-body .modal-location i {
+  color: #d4af37;
+  margin-right: 0.3rem;
+}
+.hotel-modal .modal-body .modal-price {
+  display: inline-block;
+  padding: 0.25rem 1.2rem;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 50px;
+  color: #d4af37;
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+.hotel-modal .modal-body p {
+  color: #b5ada6;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+.hotel-modal .modal-body .modal-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.hotel-modal .modal-body .modal-details .detail-item {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.02);
+}
+.hotel-modal .modal-body .modal-details .detail-item .label {
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5a554f;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.hotel-modal .modal-body .modal-details .detail-item .value {
+  color: #f0ece6;
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+.hotel-modal .modal-body .modal-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.hotel-modal .modal-body .modal-actions .btn {
+  flex: 1;
+  justify-content: center;
+  min-width: 120px;
+}
+.hotel-modal .modal-body .modal-actions .btn-maps {
+  border-color: rgba(255, 255, 255, 0.04);
+  color: #b5ada6;
+}
+.hotel-modal .modal-body .modal-actions .btn-maps:hover {
+  border-color: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+}
+
+/* ============================================================
+   RESPONSIVE (todos los elementos)
+   ============================================================ */
+@media (max-width: 992px) {
+  #alojamiento .section-title {
+    font-size: 2.8rem;
+  }
+  .lodging-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .lodging-services {
+    gap: 1.5rem;
+  }
+}
+@media (max-width: 768px) {
+  #alojamiento {
+    padding: 4rem 0;
+  }
+  #alojamiento .section-title {
+    font-size: 2.2rem;
+  }
+  #alojamiento .section-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .lodging-ornament {
+    margin-bottom: 2rem;
+  }
+  .lodging-ornament .line {
+    width: 40px;
+  }
+  .lodging-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 1.5rem;
+  }
+  .lodging-card .card-visual {
+    height: 160px;
+  }
+  .lodging-card .card-content {
+    padding: 1.5rem;
+  }
+  .lodging-card .card-content h3 {
+    font-size: 1.2rem;
+  }
+  .lodging-services {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0 2.5rem 0;
+  }
+  .lodging-services .service-card {
+    padding: 1.5rem;
+  }
+  .lodging-flower {
+    display: none;
+  }
+  .lodging-map .map-placeholder .map-overlay i {
+    font-size: 2.8rem;
+  }
+  .lodging-map .map-placeholder .map-overlay span {
+    font-size: 0.85rem;
+  }
+  .lodging-map .map-placeholder .map-overlay p {
+    font-size: 0.7rem;
+  }
+  .lodging-ornament.bottom {
+    margin-top: 2.5rem;
+  }
+}
+@media (max-width: 480px) {
+  #alojamiento .section-title {
+    font-size: 1.8rem;
+  }
+  #alojamiento .section-subtitle {
+    font-size: 0.9rem;
+  }
+  .lodging-card .card-content {
+    padding: 1.2rem;
+  }
+  .lodging-card .card-content h3 {
+    font-size: 1.1rem;
+  }
+  .lodging-card .card-visual {
+    height: 140px;
+  }
+  .lodging-card .card-visual .card-icon {
+    font-size: 2.5rem;
+  }
+  .lodging-services .service-card {
+    padding: 1.2rem;
+  }
+  .lodging-services .service-card .service-icon-wrapper i {
+    font-size: 2.2rem;
+  }
+  .lodging-services .service-card h4 {
+    font-size: 1rem;
+  }
+  .hotel-modal .modal-content {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  .hotel-modal .modal-body h3 {
+    font-size: 1.6rem;
+  }
+  .hotel-modal .modal-body .modal-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+  .lodging-bg .lodging-pattern {
+    animation: none;
+  }
+  .lodging-card {
+    opacity: 1;
+    transform: none;
+  }
+  .lodging-card:hover {
+    transform: none;
+  }
+  .lodging-card:hover .card-visual {
+    transform: none;
+  }
+  .lodging-services {
+    opacity: 1;
+    transform: none;
+  }
+  .lodging-services .service-card:hover {
+    transform: none;
+  }
+  .lodging-services .service-card:hover .service-icon-wrapper i {
+    transform: none;
+  }
+  .lodging-services .service-card .service-icon-wrapper .service-glow {
+    opacity: 1;
+  }
+  .lodging-map {
+    opacity: 1;
+    transform: none;
+  }
+  .lodging-map .map-placeholder:hover {
+    transform: none;
+  }
+  .lodging-map .map-placeholder .map-glow {
+    opacity: 1;
+  }
+  .hotel-modal {
+    animation: none;
+  }
+}

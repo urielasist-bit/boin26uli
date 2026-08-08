@@ -1,0 +1,201 @@
+Listado de rutas de carpetas para el volumen Windows
+El número de serie del volumen es 0000025A C83B:19E8
+C:\XAMPP\HTDOCS\INV4
+¦   .htaccess
+¦   build.php
+¦   config.php
+¦   db_config.php
+¦   diagnostico_admin.php
+¦   hash_admin.php
+¦   index.php
+¦   invitacion_boda_mysql.sql
+¦   mapa_inv4.txt
+¦   migracion.php
+¦   migracion_definitiva.php
+¦   migrar_hoteles.php
+¦   setup_admin.php
+¦   test.php
+¦   test_password.php
+¦   test_secciones.php
+¦   update_hash.php
+¦   verifica_login.php
+¦   ver_admin.php
+¦   
++---admin
+¦   ¦   config-general.php
+¦   ¦   curiosidades.php
+¦   ¦   dashboard.php
+¦   ¦   dresscode.php
+¦   ¦   faq.php
+¦   ¦   gifts.php
+¦   ¦   hotels.php
+¦   ¦   index.php
+¦   ¦   login.php
+¦   ¦   logout.php
+¦   ¦   menu.php
+¦   ¦   music.php
+¦   ¦   news.php
+¦   ¦   program.php
+¦   ¦   sections.php
+¦   ¦   story.php
+¦   ¦   
+¦   +---actions
+¦   ¦       debug_id.txt
+¦   ¦       delete_categoria.php
+¦   ¦       delete_curiosidad.php
+¦   ¦       delete_dia.php
+¦   ¦       delete_dresscode.php
+¦   ¦       delete_faq.php
+¦   ¦       delete_gift.php
+¦   ¦       delete_horario.php
+¦   ¦       delete_hotel.php
+¦   ¦       delete_music.php
+¦   ¦       delete_news.php
+¦   ¦       delete_plato.php
+¦   ¦       delete_story.php
+¦   ¦       get_categoria.php
+¦   ¦       get_curiosidad.php
+¦   ¦       get_dia.php
+¦   ¦       get_dresscode.php
+¦   ¦       get_faq.php
+¦   ¦       get_gift.php
+¦   ¦       get_horario.php
+¦   ¦       get_hotel.php
+¦   ¦       get_music.php
+¦   ¦       get_news.php
+¦   ¦       get_plato.php
+¦   ¦       get_story.php
+¦   ¦       login.php
+¦   ¦       reorder_sections.php
+¦   ¦       save_categoria.php
+¦   ¦       save_curiosidad.php
+¦   ¦       save_dia.php
+¦   ¦       save_dresscode.php
+¦   ¦       save_faq.php
+¦   ¦       save_general.php
+¦   ¦       save_gift.php
+¦   ¦       save_horario.php
+¦   ¦       save_hotel.php
+¦   ¦       save_music.php
+¦   ¦       save_news.php
+¦   ¦       save_plato.php
+¦   ¦       save_story.php
+¦   ¦       toggle_section.php
+¦   ¦       
+¦   +---assets
+¦   ¦   +---css
+¦   ¦   ¦       admin.css
+¦   ¦   ¦       components.css
+¦   ¦   ¦       
+¦   ¦   +---js
+¦   ¦           admin.js
+¦   ¦           components.js
+¦   ¦           
+¦   +---includes
+¦   ¦   ¦   auth.php
+¦   ¦   ¦   footer.php
+¦   ¦   ¦   header.php
+¦   ¦   ¦   helpers.php
+¦   ¦   ¦   
+¦   ¦   +---config
+¦   ¦   ¦   ¦   global.php
+¦   ¦   ¦   ¦   
+¦   ¦   ¦   +---secciones
+¦   ¦   ¦           faq.config.php
+¦   ¦   ¦           gifts.config.php
+¦   ¦   ¦           hotels.config.php
+¦   ¦   ¦           
+¦   ¦   +---core
+¦   ¦   ¦       BaseController.php
+¦   ¦   ¦       BaseService.php
+¦   ¦   ¦       
+¦   ¦   +---helpers
+¦   ¦   ¦       helpers.php
+¦   ¦   ¦       ui_helpers.php
+¦   ¦   ¦       
+¦   ¦   +---services
+¦   ¦           FaqService.php
+¦   ¦           GiftService.php
+¦   ¦           HotelService.php
+¦   ¦           
+¦   +---logs
+¦           admin_errors.log
+¦           
++---assets
+¦   +---css
+¦   ¦       alojamiento.css
+¦   ¦       bienvenida.css
+¦   ¦       bundle.min.css
+¦   ¦       dresscode.css
+¦   ¦       faq.css
+¦   ¦       fechas.css
+¦   ¦       firmas.css
+¦   ¦       footer.css
+¦   ¦       global.css
+¦   ¦       hashtag.css
+¦   ¦       hero.css
+¦   ¦       historia.css
+¦   ¦       musica.css
+¦   ¦       nav.css
+¦   ¦       programa.css
+¦   ¦       regalos.css
+¦   ¦       rincon.css
+¦   ¦       rsvp.css
+¦   ¦       thanks.css
+¦   ¦       
+¦   +---img
+¦   ¦   ¦   .htaccess
+¦   ¦   ¦   
+¦   ¦   +---hoteles
+¦   ¦   ¦   +---thumbnails
+¦   ¦   +---regalos
+¦   ¦           regalo_6a755408df632.jpeg
+¦   ¦           regalo_6a7554215aee9.jpg
+¦   ¦           regalo_6a755ff9e844c.png
+¦   ¦           
+¦   +---js
+¦   ¦   ¦   main.js
+¦   ¦   ¦   main.min.js
+¦   ¦   ¦   
+¦   ¦   +---modules
+¦   ¦           animations.js
+¦   ¦           calendar.js
+¦   ¦           countdown.js
+¦   ¦           dresscode.js
+¦   ¦           faq.js
+¦   ¦           firmas.js
+¦   ¦           gifts.js
+¦   ¦           hashtag.js
+¦   ¦           lodging.js
+¦   ¦           music.js
+¦   ¦           nav.js
+¦   ¦           program.js
+¦   ¦           rsvp.js
+¦   ¦           social.js
+¦   ¦           story.js
+¦   ¦           thanks.js
+¦   ¦           utils.js
+¦   ¦           
+¦   +---video
+¦           hero.webm
+¦           
++---includes
+¦       _alojamiento.php
+¦       _bienvenida.php
+¦       _dresscode.php
+¦       _faq.php
+¦       _fechas.php
+¦       _firmas.php
+¦       _hashtag.php
+¦       _hero.php
+¦       _historia.php
+¦       _musica.php
+¦       _programa.php
+¦       _regalos.php
+¦       _rincon.php
+¦       _rsvp.php
+¦       _thanks.php
+¦       
++---logs
+        admin_errors.log
+        

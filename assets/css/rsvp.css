@@ -1,0 +1,712 @@
+/* ===== SECCIÓN RSVP (VERSIÓN PREMIUM 2.0) ===== */
+
+#rsvp {
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+#rsvp .rsvp-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#rsvp .rsvp-bg .rsvp-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: 0 0;
+  animation: patternFloat 25s linear infinite;
+}
+
+@keyframes patternFloat {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+#rsvp .rsvp-flower {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  z-index: 1;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+#rsvp .rsvp-flower svg {
+  width: 120px;
+  height: 120px;
+}
+
+#rsvp .container {
+  position: relative;
+  z-index: 1;
+}
+
+#rsvp .rsvp-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+#rsvp .rsvp-ornament.bottom {
+  margin-top: 3rem;
+  margin-bottom: 0;
+}
+
+#rsvp .rsvp-ornament .line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+}
+
+#rsvp .rsvp-ornament .diamond {
+  color: #d4af37;
+  font-size: 0.6rem;
+  opacity: 0.4;
+}
+
+/* ============================================================
+   PASOS DE PROGRESO (con etiquetas)
+   ============================================================ */
+
+#rsvp .rsvp-progress {
+  max-width: 600px;
+  margin: 0 auto 3rem auto;
+  position: relative;
+}
+
+#rsvp .rsvp-progress .progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  position: relative;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+}
+
+#rsvp .rsvp-progress .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #f0ece6);
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 0%;
+  position: relative;
+}
+
+#rsvp .rsvp-progress .progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+#rsvp .rsvp-progress .progress-steps {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+
+#rsvp .rsvp-progress .step-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: none;
+  cursor: default;
+  position: relative;
+}
+
+#rsvp .rsvp-progress .step-dot .dot-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  color: #b5ada6;
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-family: 'Montserrat', sans-serif;
+  transition: background 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 2;
+}
+
+#rsvp .rsvp-progress .step-dot .dot-label {
+  font-size: 0.6rem;
+  font-weight: 300;
+  color: #5a554f;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+#rsvp .rsvp-progress .step-dot.active .dot-number {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #0a0a0a;
+  font-weight: 500;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+  transform: scale(1.1);
+}
+
+#rsvp .rsvp-progress .step-dot.active .dot-label {
+  color: #d4af37;
+}
+
+#rsvp .rsvp-progress .step-dot.completed .dot-number {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: #d4af37;
+  color: #d4af37;
+}
+
+#rsvp .rsvp-progress .step-dot.completed .dot-number::after {
+  content: '✓';
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#rsvp .rsvp-progress .step-dot.completed .dot-number span {
+  display: none;
+}
+
+#rsvp .rsvp-progress .step-dot.completed .dot-label {
+  color: #d4af37;
+}
+
+/* ============================================================
+   BLOQUES DEL FORMULARIO (con títulos)
+   ============================================================ */
+
+#rsvp .form-block {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.04);
+}
+
+#rsvp .form-block:last-of-type {
+  border-bottom: none;
+  margin-bottom: 1.5rem;
+}
+
+#rsvp .form-block-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #f0ece6;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+#rsvp .form-block-title i {
+  margin-right: 0.5rem;
+}
+
+#rsvp .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  #rsvp .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+#rsvp .form-group {
+  margin-bottom: 1.2rem;
+}
+
+#rsvp .form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #b5ada6;
+  margin-bottom: 0.3rem;
+}
+
+#rsvp .form-group .required {
+  color: #d4af37;
+}
+
+#rsvp .form-group input,
+#rsvp .form-group select,
+#rsvp .form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  padding: 0.8rem 1.2rem;
+  color: #f0ece6;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#rsvp .form-group input:focus,
+#rsvp .form-group select:focus,
+#rsvp .form-group textarea:focus {
+  outline: none;
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.06);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#rsvp .form-group input::placeholder,
+#rsvp .form-group textarea::placeholder {
+  color: #5a554f;
+}
+
+#rsvp .form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4af37' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+#rsvp .form-group select option {
+  background: #1a1a1a;
+  color: #f0ece6;
+}
+
+#rsvp .form-group textarea {
+  resize: vertical;
+}
+
+/* ============================================================
+   CAMPOS CONDICIONALES (con transición suave)
+   ============================================================ */
+
+#rsvp .conditional-field {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              margin 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  margin-top: 0;
+}
+
+#rsvp .conditional-field.open {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 0.5rem;
+}
+
+#rsvp .conditional-field input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  padding: 0.6rem 1rem;
+  color: #f0ece6;
+  border-radius: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 0.9rem;
+  transition: border-color 0.3s ease;
+}
+
+#rsvp .conditional-field input:focus {
+  outline: none;
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.05);
+}
+
+/* ============================================================
+   CHECKBOXES
+   ============================================================ */
+
+#rsvp .checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+
+#rsvp .checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: #f0ece6;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+#rsvp .checkbox-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #d4af37;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#rsvp .checkbox-item:hover {
+  color: #d4af37;
+}
+
+/* ============================================================
+   BOTÓN DE ENVÍO (con spinner)
+   ============================================================ */
+
+#rsvp .btn-rsvp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1rem 3.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: transparent;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+#rsvp .btn-rsvp::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  background-size: 200% 100%;
+  z-index: -1;
+  animation: borderGlow 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+#rsvp .btn-rsvp:hover::before {
+  opacity: 1;
+}
+
+#rsvp .btn-rsvp:hover {
+  background: #d4af37;
+  color: #0a0a0a;
+  border-color: #d4af37;
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.15);
+  transform: translateY(-3px) scale(1.02);
+}
+
+#rsvp .btn-rsvp .btn-icon i {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 1rem;
+}
+
+#rsvp .btn-rsvp:hover .btn-icon i {
+  transform: scale(1.2);
+  animation: heartBeat 0.8s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.3); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+
+#rsvp .btn-rsvp .btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+#rsvp .btn-rsvp .btn-spinner {
+  display: none;
+  font-size: 1.2rem;
+}
+
+#rsvp .btn-rsvp.loading .btn-text,
+#rsvp .btn-rsvp.loading .btn-icon {
+  display: none;
+}
+
+#rsvp .btn-rsvp.loading .btn-spinner {
+  display: inline-block;
+}
+
+#rsvp .btn-rsvp.success {
+  background: #d4af37;
+  color: #0a0a0a;
+  border-color: #d4af37;
+}
+
+#rsvp .btn-rsvp.success .btn-icon i {
+  animation: heartBeat 0.8s ease-in-out 3;
+}
+
+/* ============================================================
+   MENSAJES DE ERROR Y ÉXITO (con borde lateral)
+   ============================================================ */
+
+#rsvp .form-message {
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  border-left: 4px solid;
+  transition: opacity 0.4s ease;
+}
+
+#rsvp .form-message-error {
+  background: rgba(231, 76, 60, 0.06);
+  border-color: #e74c3c;
+  color: #e74c3c;
+}
+
+#rsvp .form-message-success {
+  background: rgba(39, 174, 96, 0.06);
+  border-color: #27ae60;
+  color: #27ae60;
+}
+
+#rsvp .form-message-success i {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+#rsvp .form-message-success span {
+  font-size: 1.1rem;
+  font-weight: 400;
+  display: block;
+  color: #f0ece6;
+}
+
+#rsvp .form-message-success small {
+  display: block;
+  font-size: 0.85rem;
+  color: #b5ada6;
+  margin-top: 0.3rem;
+}
+
+/* ============================================================
+   CONTADOR SOCIAL (con icono y subtítulo)
+   ============================================================ */
+
+#rsvp .rsvp-social {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  margin-top: 2.5rem;
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.06);
+}
+
+#rsvp .rsvp-social .counter-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(212, 175, 55, 0.04);
+  padding: 0.5rem 2rem 0.5rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  margin-bottom: 0.5rem;
+}
+
+#rsvp .rsvp-social .counter-wrapper i {
+  font-size: 1.6rem;
+  color: #d4af37;
+  opacity: 0.6;
+}
+
+#rsvp .rsvp-social .counter {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: #d4af37;
+  display: inline-block;
+  line-height: 1.1;
+  transition: transform 0.3s ease;
+}
+
+#rsvp .rsvp-social .counter.pop {
+  animation: counterPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes counterPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); color: #f0ece6; }
+  100% { transform: scale(1); }
+}
+
+#rsvp .rsvp-social .label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #b5ada6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+#rsvp .rsvp-social .label-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: #5a554f;
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 992px) {
+  #rsvp .rsvp-progress .step-dot .dot-label {
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #rsvp .rsvp-progress .step-dot .dot-number {
+    width: 32px;
+    height: 32px;
+    font-size: 0.7rem;
+  }
+  #rsvp .rsvp-progress .step-dot .dot-label {
+    font-size: 0.45rem;
+  }
+  #rsvp .rsvp-flower {
+    display: none;
+  }
+  #rsvp .rsvp-ornament .line {
+    width: 40px;
+  }
+  #rsvp .rsvp-social .counter {
+    font-size: 2.6rem;
+  }
+  #rsvp .rsvp-social .counter-wrapper {
+    padding: 0.4rem 1.5rem 0.4rem 1rem;
+  }
+  #rsvp .rsvp-social .counter-wrapper i {
+    font-size: 1.3rem;
+  }
+  #rsvp .btn-rsvp {
+    padding: 0.8rem 2.5rem;
+    font-size: 0.7rem;
+    gap: 0.8rem;
+    width: 100%;
+    justify-content: center;
+  }
+  #rsvp .rsvp-form-wrapper {
+    padding: 1.5rem;
+  }
+  #rsvp .form-block {
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #rsvp .rsvp-progress .step-dot .dot-number {
+    width: 28px;
+    height: 28px;
+    font-size: 0.6rem;
+  }
+  #rsvp .rsvp-progress .step-dot .dot-label {
+    font-size: 0.4rem;
+  }
+  #rsvp .rsvp-social .counter {
+    font-size: 2.2rem;
+  }
+  #rsvp .rsvp-social .label {
+    font-size: 0.65rem;
+  }
+  #rsvp .rsvp-social .label-sub {
+    font-size: 0.6rem;
+  }
+  #rsvp .rsvp-form-wrapper {
+    padding: 1rem;
+  }
+  #rsvp .form-group input,
+  #rsvp .form-group select,
+  #rsvp .form-group textarea {
+    font-size: 0.85rem;
+    padding: 0.6rem 1rem;
+  }
+  #rsvp .checkbox-item {
+    font-size: 0.85rem;
+  }
+  #rsvp .form-block-title {
+    font-size: 1rem;
+  }
+}
+
+/* ============================================================
+   ACCESIBILIDAD Y REDUCCIÓN DE MOVIMIENTO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  #rsvp .rsvp-bg .rsvp-pattern {
+    animation: none;
+  }
+  #rsvp .rsvp-progress .progress-fill::after {
+    animation: none;
+    display: none;
+  }
+  #rsvp .btn-rsvp::before {
+    animation: none;
+    display: none;
+  }
+  #rsvp .btn-rsvp:hover .btn-icon i {
+    animation: none;
+  }
+  #rsvp .rsvp-social .counter.pop {
+    animation: none;
+  }
+  #rsvp .conditional-field {
+    transition: none;
+    max-height: none;
+    opacity: 1;
+  }
+  #rsvp .conditional-field.open {
+    max-height: none;
+  }
+}
+
+#rsvp .btn-rsvp:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 4px;
+}

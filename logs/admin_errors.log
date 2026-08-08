@@ -1,0 +1,4 @@
+[2026-08-07 21:32:25] [error] Error de conexión: SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
+[2026-08-07 21:32:55] [error] Error de conexión: SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
+[2026-08-07 21:33:00] [error] Error de conexión: SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value
+[2026-08-07 21:33:01] [error] Error de conexión: SQLSTATE[HY000]: General error: 1621 SESSION variable 'max_allowed_packet' is read-only. Use SET GLOBAL to assign the value

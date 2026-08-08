@@ -1,0 +1,5 @@
+# Deshabilitar la ejecución de scripts en la carpeta de imágenes
+Options -Indexes
+<FilesMatch "\.(php|phtml|php3|php4|inc|pl|py|jsp|asp|htm|shtml|sh|cgi)$">
+    Deny from all
+</FilesMatch>

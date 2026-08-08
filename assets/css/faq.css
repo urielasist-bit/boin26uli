@@ -1,0 +1,681 @@
+/* ===== SECCIÓN FAQ (VERSIÓN PREMIUM 2.0) ===== */
+
+#faq {
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.faq-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.faq-bg .faq-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: 0 0;
+  animation: patternFloat 25s linear infinite;
+}
+@keyframes patternFloat {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+.faq-flower {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  z-index: 1;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.faq-flower svg {
+  width: 120px;
+  height: 120px;
+}
+
+#faq .container {
+  position: relative;
+  z-index: 1;
+}
+
+.faq-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.faq-ornament.bottom {
+  margin-top: 3rem;
+  margin-bottom: 0;
+}
+.faq-ornament .line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+}
+.faq-ornament .diamond {
+  color: #d4af37;
+  font-size: 0.6rem;
+  opacity: 0.4;
+}
+
+.faq-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.faq-stats .stat-item {
+  text-align: center;
+}
+.faq-stats .stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: #d4af37;
+  display: block;
+  line-height: 1.1;
+  transition: transform 0.3s ease;
+}
+.faq-stats .stat-item:hover .stat-number {
+  transform: scale(1.05);
+}
+.faq-stats .stat-label {
+  font-size: 0.7rem;
+  color: #b5ada6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.faq-search-wrapper {
+  max-width: 600px;
+  margin: 0 auto 1.5rem auto;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.faq-search-wrapper.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.faq-search {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.08);
+  border-radius: 60px;
+  padding: 0.2rem 0.2rem 0.2rem 1.5rem;
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-search:focus-within {
+  border-color: rgba(212, 175, 55, 0.25);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.05), 0 0 30px rgba(212, 175, 55, 0.02);
+  background: rgba(255, 255, 255, 0.05);
+}
+.faq-search i {
+  color: #5a554f;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+.faq-search:focus-within i {
+  color: #d4af37;
+}
+.faq-search input {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0.8rem 1rem;
+  color: #f0ece6;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 0.9rem;
+  outline: none;
+}
+.faq-search input::placeholder {
+  color: #5a554f;
+}
+.faq-search .btn-search {
+  padding: 0.5rem 1.5rem;
+  font-size: 0.6rem;
+  border-color: rgba(212, 175, 55, 0.15);
+  color: #d4af37;
+  border-radius: 50px;
+  transition: background 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-search .btn-search:hover {
+  background: #d4af37;
+  color: #0a0a0a;
+  border-color: #d4af37;
+  transform: translateX(2px);
+}
+.faq-search .btn-search i {
+  color: inherit;
+}
+.search-hint {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.65rem;
+  color: #5a554f;
+  letter-spacing: 0.05em;
+  transition: color 0.4s ease, opacity 0.4s ease;
+}
+.search-hint.active {
+  color: #d4af37;
+}
+.search-hint .highlight {
+  color: #d4af37;
+  font-weight: 500;
+}
+
+.faq-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.faq-tags.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.faq-tags .tag-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #5a554f;
+  margin-right: 0.3rem;
+}
+.faq-tags .tag-btn {
+  padding: 0.25rem 1.2rem;
+  font-size: 0.6rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  color: #b5ada6;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.06);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.faq-tags .tag-btn:hover {
+  color: #f0ece6;
+  border-color: rgba(212, 175, 55, 0.15);
+  transform: translateY(-1px);
+}
+.faq-tags .tag-btn.active {
+  color: #0a0a0a;
+  background: #d4af37;
+  border-color: #d4af37;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+}
+.faq-tags .tag-btn:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+.faq-list {
+  max-width: 750px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.06);
+  overflow: hidden;
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transform: translateY(30px);
+}
+.faq-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.faq-item:hover {
+  border-color: rgba(212, 175, 55, 0.1);
+}
+.faq-item.active {
+  border-color: rgba(212, 175, 55, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+}
+.faq-item.hidden {
+  display: none;
+}
+
+.faq-item .faq-question {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.8rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s ease;
+  position: relative;
+}
+.faq-item .faq-question:hover {
+  background: rgba(255, 255, 255, 0.01);
+}
+.faq-item .faq-question .faq-icon {
+  color: rgba(212, 175, 55, 0.15);
+  font-size: 0.7rem;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-width: 16px;
+}
+.faq-item.active .faq-question .faq-icon {
+  transform: rotate(90deg);
+  color: #d4af37;
+}
+.faq-item .faq-question h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #f0ece6;
+  margin: 0;
+  flex: 1;
+  letter-spacing: 0.02em;
+}
+.faq-item .faq-question .faq-toggle {
+  color: #5a554f;
+  font-size: 0.8rem;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-width: 20px;
+  text-align: center;
+}
+.faq-item.active .faq-question .faq-toggle {
+  color: #d4af37;
+  transform: rotate(45deg);
+}
+.faq-item .faq-question .faq-tag-badge {
+  display: inline-block;
+  font-size: 0.45rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5a554f;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.1rem 0.6rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.faq-item .faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), padding 0.4s ease;
+  padding: 0 1.8rem;
+}
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding: 0 1.8rem 1.2rem 1.8rem;
+}
+.faq-item .faq-answer p {
+  color: #b5ada6;
+  line-height: 1.8;
+  font-size: 0.9rem;
+  margin: 0;
+}
+.faq-item .faq-answer a {
+  color: #d4af37;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  transition: border-color 0.3s ease;
+}
+.faq-item .faq-answer a:hover {
+  border-color: #d4af37;
+}
+
+.faq-no-results {
+  display: none;
+  text-align: center;
+  padding: 3rem 1rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.faq-no-results.show {
+  display: block;
+  animation: successFade 0.4s ease forwards;
+}
+.faq-no-results i {
+  font-size: 3rem;
+  color: rgba(212, 175, 55, 0.1);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+.faq-no-results p {
+  color: #f0ece6;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+.faq-no-results span {
+  color: #5a554f;
+  font-size: 0.85rem;
+}
+
+.faq-action {
+  text-align: center;
+  margin-top: 2.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.faq-action.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.faq-action .btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 3rem;
+  border-radius: 50px;
+}
+.faq-action .btn-gold i {
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+.faq-action .btn-gold:hover i {
+  transform: scale(1.1) translateY(-2px);
+}
+
+/* ============================================================
+   NOTICIAS (BLOQUE MEJORADO EN FAQ)
+   ============================================================ */
+
+.faq-noticias {
+  max-width: 750px;
+  margin: -0.5rem auto 2.5rem auto;
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 20px;
+  padding: 1.8rem 2rem;
+  border: 1px solid rgba(212, 175, 55, 0.06);
+  position: relative;
+  transition: border-color 0.4s ease;
+}
+.faq-noticias:hover {
+  border-color: rgba(212, 175, 55, 0.12);
+}
+
+/* Cabecera */
+.noticias-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+.noticias-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #0a0a0a;
+  background: #d4af37;
+  padding: 0.15rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+}
+.noticias-badge i {
+  margin-right: 0.3rem;
+}
+.noticias-header h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #f0ece6;
+  margin: 0.2rem 0 0.8rem 0;
+  letter-spacing: 0.02em;
+}
+.noticias-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  opacity: 0.3;
+}
+.noticias-ornament .line {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+}
+.noticias-ornament .diamond {
+  color: #d4af37;
+  font-size: 0.4rem;
+}
+
+/* Timeline */
+.noticias-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-left: 0.5rem;
+}
+
+.noticia-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 255, 255, 0.01);
+  border-radius: 12px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  border-left: 2px solid transparent;
+}
+.noticia-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+.noticia-item.reciente {
+  border-left-color: #d4af37;
+  background: rgba(212, 175, 55, 0.02);
+}
+.noticia-item.reciente:hover {
+  background: rgba(212, 175, 55, 0.04);
+}
+
+/* Marcador (punto + badge) */
+.noticia-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+  padding-top: 0.2rem;
+  flex-shrink: 0;
+}
+.noticia-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.15);
+  border: 2px solid rgba(212, 175, 55, 0.2);
+  display: block;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.noticia-item:hover .noticia-dot {
+  background: rgba(212, 175, 55, 0.3);
+  border-color: #d4af37;
+}
+.noticia-item.reciente .noticia-dot {
+  background: #d4af37;
+  border-color: #d4af37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+.noticia-new-badge {
+  font-size: 0.45rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0a0a0a;
+  background: #d4af37;
+  padding: 0.1rem 0.5rem;
+  border-radius: 50px;
+  margin-top: 0.3rem;
+  white-space: nowrap;
+}
+
+/* Contenido de la noticia */
+.noticia-content {
+  flex: 1;
+  min-width: 0;
+}
+.noticia-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.2rem;
+}
+.noticia-fecha {
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: #b5ada6;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.noticia-fecha i {
+  font-size: 0.65rem;
+  color: rgba(212, 175, 55, 0.3);
+}
+.noticia-texto {
+  font-size: 0.95rem;
+  color: #d0c8c0;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* Estado vacío */
+.noticias-empty {
+  text-align: center;
+  color: #5a554f;
+  font-style: italic;
+  padding: 1rem 0;
+}
+
+/* ============================================================
+   RESPONSIVE (FAQ + NOTICIAS)
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .faq-stats { gap: 1.5rem; }
+  .faq-stats .stat-number { font-size: 2rem; }
+  .faq-stats .stat-label { font-size: 0.6rem; }
+  .faq-tags { gap: 0.3rem; }
+  .faq-tags .tag-btn { padding: 0.2rem 0.8rem; font-size: 0.5rem; }
+  .faq-tags .tag-label { font-size: 0.5rem; margin-right: 0.1rem; }
+  .faq-search { padding: 0.15rem 0.15rem 0.15rem 1rem; border-radius: 50px; }
+  .faq-search input { font-size: 0.8rem; padding: 0.6rem 0.8rem; }
+  .faq-search .btn-search { padding: 0.4rem 1rem; font-size: 0.55rem; }
+  .faq-item .faq-question { padding: 1rem 1.2rem; gap: 0.8rem; }
+  .faq-item .faq-question h4 { font-size: 0.95rem; }
+  .faq-item .faq-answer { padding: 0 1.2rem; }
+  .faq-item.active .faq-answer { padding: 0 1.2rem 1rem 1.2rem; }
+  .faq-item .faq-answer p { font-size: 0.8rem; }
+  .faq-item .faq-question .faq-tag-badge { display: none; }
+  .faq-ornament .line { width: 40px; }
+  .faq-flower { display: none; }
+  .faq-action .btn-gold { padding: 0.7rem 1.8rem; font-size: 0.7rem; width: 100%; justify-content: center; }
+
+  /* Noticias responsive */
+  .faq-noticias {
+    padding: 1.2rem 1rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+  .noticias-header h4 {
+    font-size: 1.1rem;
+  }
+  .noticia-item {
+    padding: 0.6rem 0.8rem;
+    gap: 0.8rem;
+  }
+  .noticia-marker {
+    min-width: 30px;
+  }
+  .noticia-dot {
+    width: 8px;
+    height: 8px;
+  }
+  .noticia-new-badge {
+    font-size: 0.4rem;
+    padding: 0.05rem 0.4rem;
+  }
+  .noticia-fecha {
+    font-size: 0.6rem;
+  }
+  .noticia-texto {
+    font-size: 0.85rem;
+  }
+  .noticias-ornament .line {
+    width: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-stats .stat-number { font-size: 1.6rem; }
+  .faq-stats { gap: 1rem; }
+  .faq-tags .tag-btn { padding: 0.15rem 0.6rem; font-size: 0.45rem; }
+  .faq-item .faq-question h4 { font-size: 0.85rem; }
+  .faq-item .faq-question { padding: 0.8rem 1rem; }
+  .faq-item.active .faq-answer { padding: 0 1rem 0.8rem 1rem; }
+  .faq-search { padding: 0.1rem 0.1rem 0.1rem 0.8rem; }
+  .faq-search input { font-size: 0.7rem; padding: 0.4rem 0.6rem; }
+  .faq-search .btn-search { padding: 0.3rem 0.8rem; font-size: 0.5rem; }
+
+  /* Noticias responsive */
+  .faq-noticias {
+    padding: 1rem 0.8rem;
+  }
+  .noticia-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.6rem;
+  }
+  .noticia-marker {
+    flex-direction: row;
+    gap: 0.6rem;
+    min-width: auto;
+  }
+  .noticia-new-badge {
+    margin-top: 0;
+  }
+  .noticia-texto {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-bg .faq-pattern { animation: none; }
+  .faq-item { opacity: 1; transform: none; }
+  .faq-item .faq-answer { transition: none; max-height: 0; }
+  .faq-item.active .faq-answer { max-height: 300px; }
+  .faq-search-wrapper { opacity: 1; transform: none; }
+  .faq-tags { opacity: 1; transform: none; }
+  .faq-action { opacity: 1; transform: none; }
+  .faq-no-results { animation: none; }
+  .faq-item .faq-question .faq-icon { transition: none; }
+  .faq-item .faq-question .faq-toggle { transition: none; }
+  .faq-stats .stat-item:hover .stat-number { transform: none; }
+
+  /* Noticias reduce motion */
+  .noticia-item {
+    transition: none;
+  }
+  .noticia-item:hover {
+    transform: none;
+    background: rgba(255, 255, 255, 0.01);
+  }
+}

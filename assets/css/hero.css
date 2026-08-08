@@ -1,0 +1,160 @@
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+/* ===== CONTADOR DE CUENTA REGRESIVA ===== */
+.hero-countdown {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.06);
+  border-radius: 16px;
+  padding: 0.8rem 1.2rem;
+  min-width: 80px;
+  backdrop-filter: blur(4px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.countdown-item:hover {
+  border-color: rgba(212, 175, 55, 0.2);
+  transform: translateY(-4px);
+}
+
+.countdown-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: #d4af37;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+}
+
+.countdown-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.2rem;
+}
+
+/* ===== BOTONES DEL HERO ===== */
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-actions .hero-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 50px;
+  padding: 0.8rem 2.5rem;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #d4af37;
+  background: transparent;
+}
+
+.hero-actions .hero-btn i {
+  margin-right: 0.5rem;
+}
+
+.hero-actions .hero-btn.btn-gold {
+  background: #d4af37;
+  color: #0a0a0a;
+  border-color: #d4af37;
+}
+
+.hero-actions .hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.2);
+}
+
+.hero-actions .hero-btn.btn-gold:hover {
+  background: #f0ece6;
+  color: #0a0a0a;
+  border-color: #f0ece6;
+}
+
+.hero-actions .hero-btn:not(.btn-gold):hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: #d4af37;
+  color: #f0ece6;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero-countdown {
+    gap: 0.8rem;
+  }
+  .countdown-item {
+    min-width: 60px;
+    padding: 0.5rem 0.8rem;
+  }
+  .countdown-number {
+    font-size: 2rem;
+  }
+  .countdown-label {
+    font-size: 0.5rem;
+  }
+  .hero-actions {
+    gap: 1rem;
+  }
+  .hero-actions .hero-btn {
+    padding: 0.6rem 1.8rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-actions .hero-btn {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-countdown {
+    gap: 0.5rem;
+  }
+  .countdown-item {
+    min-width: 50px;
+    padding: 0.3rem 0.5rem;
+  }
+  .countdown-number {
+    font-size: 1.6rem;
+  }
+}

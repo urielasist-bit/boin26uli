@@ -1,0 +1,353 @@
+/* ============================================================
+   RINCÓN DE LOS NOVIOS (VERSIÓN CENTRADA TOTAL)
+   ============================================================ */
+
+.section-rincon {
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.rincon-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.rincon-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: patternFloat 60s linear infinite;
+}
+@keyframes patternFloat {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* ===== ORNAMENTOS ===== */
+.rincon-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.rincon-ornament.bottom {
+  margin-top: 3rem;
+  margin-bottom: 0;
+}
+.rincon-ornament .line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+}
+.rincon-ornament .diamond {
+  color: #d4af37;
+  font-size: 0.6rem;
+  opacity: 0.4;
+}
+
+/* ===== WRAPPER PRINCIPAL (UNA SOLA COLUMNA CENTRADA) ===== */
+.rincon-wrapper {
+  max-width: 800px;
+  margin: 2rem auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ===== DIVISOR HORIZONTAL ===== */
+.rincon-divider-horizontal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0.5rem auto;
+  opacity: 0.3;
+}
+.rincon-divider-horizontal .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+}
+.rincon-divider-horizontal .diamond {
+  color: #d4af37;
+  font-size: 0.5rem;
+}
+
+/* ============================================================
+   HISTORIA (centrado)
+   ============================================================ */
+
+.rincon-historia {
+  width: 100%;
+  text-align: center;
+}
+
+.story-content {
+  max-width: 100%;
+}
+
+.drop-cap-inline {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  color: #d4af37;
+  line-height: 1;
+  display: inline-block;
+  margin-right: 0.2rem;
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.1);
+  vertical-align: middle;
+}
+
+.story-content p {
+  color: #d0c8c0;
+  line-height: 1.9;
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Pull Quote */
+.rincon-pullquote {
+  margin: 2rem auto 1.5rem auto;
+  padding: 1.8rem 2rem;
+  background: rgba(212, 175, 55, 0.04);
+  border-left: 3px solid rgba(212, 175, 55, 0.2);
+  border-right: 3px solid rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  text-align: center;
+  transition: background 0.4s ease;
+  max-width: 90%;
+}
+.rincon-pullquote:hover {
+  background: rgba(212, 175, 55, 0.07);
+}
+.rincon-pullquote i {
+  color: rgba(212, 175, 55, 0.2);
+  font-size: 1.2rem;
+  margin: 0 0.5rem;
+}
+.rincon-pullquote span {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: #f0ece6;
+  letter-spacing: 0.02em;
+  display: inline-block;
+  max-width: 90%;
+}
+
+/* ============================================================
+   CURIOSIDADES (centrado)
+   ============================================================ */
+
+.rincon-curiosidades {
+  width: 100%;
+  text-align: center;
+}
+
+.rincon-curiosidades h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #f0ece6;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.06);
+  padding-bottom: 0.8rem;
+  display: inline-block;
+}
+.rincon-curiosidades h4 i {
+  margin-right: 0.6rem;
+  opacity: 0.8;
+}
+
+.rincon-curiosidades ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 90%;
+}
+
+.curiosity-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border-left: 3px solid rgba(212, 175, 55, 0.1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+  text-align: left;
+}
+.curiosity-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(212, 175, 55, 0.03), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.curiosity-item:hover::before {
+  opacity: 1;
+}
+.curiosity-item:hover {
+  transform: translateX(8px) translateY(-2px);
+  background: rgba(255, 255, 255, 0.04);
+  border-left-color: #d4af37;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.curiosity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: #d4af37;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.curiosity-item:hover .curiosity-icon {
+  opacity: 1;
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.curiosity-text {
+  font-size: 0.95rem;
+  color: #cbc4bc;
+  font-weight: 300;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+.curiosity-item:hover .curiosity-text {
+  color: #f0ece6;
+}
+
+/* ===== SELLO ===== */
+.rincon-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+.rincon-seal:hover {
+  opacity: 1;
+}
+.rincon-seal .seal-line {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+}
+.rincon-seal .seal-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #5a554f;
+  font-weight: 300;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .drop-cap-inline {
+    font-size: 2.8rem;
+  }
+  .story-content p {
+    font-size: 0.95rem;
+  }
+  .rincon-pullquote {
+    padding: 1.2rem 1.5rem;
+  }
+  .rincon-pullquote span {
+    font-size: 1rem;
+  }
+  .rincon-curiosidades h4 {
+    font-size: 1.2rem;
+  }
+  .curiosity-item {
+    padding: 0.7rem 1rem;
+    max-width: 100%;
+  }
+  .curiosity-text {
+    font-size: 0.9rem;
+  }
+  .rincon-ornament .line {
+    width: 40px;
+  }
+  .rincon-divider-horizontal .line {
+    width: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .drop-cap-inline {
+    font-size: 2.2rem;
+  }
+  .story-content p {
+    font-size: 0.9rem;
+  }
+  .rincon-pullquote span {
+    font-size: 0.9rem;
+  }
+  .curiosity-item {
+    padding: 0.6rem 0.8rem;
+    gap: 0.8rem;
+  }
+  .curiosity-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 0.8rem;
+  }
+  .curiosity-text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rincon-pattern {
+    animation: none;
+  }
+  .curiosity-item {
+    transition: none;
+  }
+  .curiosity-item:hover {
+    transform: none;
+  }
+  .curiosity-item::before {
+    display: none;
+  }
+  .rincon-seal {
+    transition: none;
+  }
+}
